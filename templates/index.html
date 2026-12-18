@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>التعرف على الأرقام المكتوبة بخط اليد</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <div class="tag">Deep Learning • CNN</div>
+    <h1>التعرف على الأرقام المكتوبة بخط اليد</h1>
+    <p class="subtitle">ارفع صورة تحتوي على رقم واحد من 0 إلى 9، وسيقوم نموذج CNN بالتعرف عليه.</p>
+    <form method="POST" enctype="multipart/form-data">
+      <label for="image">اختر صورة الرقم</label>
+      <input id="image" name="image" type="file" accept=".png,.jpg,.jpeg,.bmp" required>
+      <button type="submit">تحليل الصورة</button>
+    </form>
+    {% if prediction is not none %}
+      <section class="result">
+        <p>الرقم المتوقع</p>
+        <div class="digit">{{ prediction }}</div>
+        <p>نسبة ثقة النموذج: <strong>{{ confidence }}%</strong></p>
+      </section>
+    {% endif %}
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+    <section class="info">
+      <h2>عن المشروع</h2>
+      <p>يستخدم المشروع شبكة عصبية التفافية (CNN) مدرّبة على مجموعة بيانات MNIST، التي تحتوي على صور لأرقام مكتوبة بخط اليد.</p>
+      <p><strong>خطوات العمل:</strong> رفع الصورة ← تجهيزها إلى 28×28 وتطبيع قيم البكسلات ← CNN ← التنبؤ بالرقم ونسبة الثقة.</p>
+    </section>
+    <footer>Handwritten Digit Recognition • Student Deep Learning Project</footer>
+  </main>
+</body>
+</html>
